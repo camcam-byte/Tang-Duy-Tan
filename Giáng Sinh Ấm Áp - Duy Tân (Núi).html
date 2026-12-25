@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giáng Sinh Lung Linh - Duy Tân (Núi)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night-top: #071124;
+      --bg-night-mid: #0e2444;
+      --bg-night-low: #17365c;
+      --warm-glow: #ff9d3b;
+      --glass-bg: rgba(10, 22, 42, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 10%, #1b3b68 0%, var(--bg-night-mid) 45%, var(--bg-night-top) 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Ngôi sao đỉnh cây thông xoay & tỏa sáng */
+    @keyframes starPulse {
+      0%, 100% {
+        transform: translateX(-50%) scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 10px rgba(255, 226, 112, 0.95)) drop-shadow(0 0 24px rgba(255, 190, 50, 0.7));
+      }
+      50% {
+        transform: translateX(-50%) scale(1.14) rotate(12deg);
+        filter: drop-shadow(0 0 18px rgba(255, 240, 160, 1)) drop-shadow(0 0 38px rgba(255, 185, 40, 0.95));
+      }
+    }
+
+    .tree-star {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      animation: starPulse 2.8s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    /* Đèn nháy trên cây thông */
+    @keyframes bulbBlink {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .tree-bulb {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      animation: bulbBlink var(--dur, 1.8s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* Quả châu tương tác */
+    .ornament {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      z-index: 20;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .ornament::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 7px;
+      height: 6px;
+      background: #eab308;
+      border-radius: 2px;
+    }
+
+    .ornament:hover,
+    .ornament:focus-visible {
+      transform: scale(1.28);
+      z-index: 30;
+      outline: none;
+    }
+
+    /* Lửa lò sưởi bập bùng */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1) skewX(0deg); opacity: 0.92; }
+      25% { transform: scaleY(1.12) scaleX(0.94) skewX(-2deg); opacity: 1; }
+      50% { transform: scaleY(0.92) scaleX(1.06) skewX(2deg); opacity: 0.88; }
+      75% { transform: scaleY(1.08) scaleX(0.97) skewX(-1deg); opacity: 0.98; }
+    }
+
+    .flame-outer {
+      transform-origin: bottom center;
+      animation: flameFlicker 0.65s ease-in-out infinite;
+    }
+
+    .flame-inner {
+      transform-origin: bottom center;
+      animation: flameFlicker 0.42s ease-in-out infinite reverse;
+    }
+
+    /* Mèo con thở nhẹ bên lò sưởi */
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(1.05) scaleX(0.97); }
+    }
+
+    .cat-breathe {
+      transform-origin: center;
+      animation: catBreathe 2.6s ease-in-out infinite;
+    }
+
+    /* Khỉ nhún nhảy tinh nghịch */
+    @keyframes monkeyBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    .monkey-bounce {
+      animation: monkeyBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Hổ thở oai phong */
+    @keyframes tigerGuard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .tiger-guard {
+      animation: tigerGuard 3.4s ease-in-out infinite;
+    }
+
+    /* Xe tuần lộc & Ông già Noel bay ngang */
+    @keyframes sleighFly {
+      0% {
+        transform: translateX(-28vw) translateY(14px) rotate(-2deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateX(48vw) translateY(-10px) rotate(1deg);
+        opacity: 1;
+      }
+      92% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(122vw) translateY(8px) rotate(-1deg);
+        opacity: 0;
+      }
+    }
+
+    .sleigh-track {
+      animation: sleighFly var(--fly-duration, 18s) linear infinite;
+    }
+
+    /* Hộp quà rơi */
+    @keyframes giftDrop {
+      0% {
+        transform: translateY(-20px) rotate(-12deg) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(var(--drop-dist, 340px)) rotate(18deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    .falling-gift {
+      position: absolute;
+      z-index: 35;
+      cursor: pointer;
+      animation: giftDrop var(--drop-time, 2.8s) cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+    }
+
+    /* Sparkle lấp lánh */
+    @keyframes sparklePop {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.25) rotate(90deg); opacity: 1; }
+      100% { transform: scale(0) rotate(180deg); opacity: 0; }
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      pointer-events: none;
+      animation: sparklePop 1.4s ease-out forwards;
+      z-index: 28;
+    }
+
+    /* Hiệu ứng nút bấm */
+    .btn-festive {
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .btn-festive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .btn-festive:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Toast thông báo thay thế alert */
+    .toast-msg {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Canvas tuyết rơi nhiều lớp -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+  <!-- Lớp ánh sáng lò sưởi ấm áp ở góc dưới -->
+  <div class="fixed bottom-0 left-0 w-96 h-96 rounded-full pointer-events-none z-0 opacity-45 blur-3xl"
+       style="background: radial-gradient(circle, rgba(255,157,59,0.55) 0%, rgba(234,88,12,0.12) 55%, transparent 75%);"></div>
+
+  <!-- Khu vực Ông già Noel & Tuần lộc bay ngang -->
+  <div class="relative w-full h-24 sm:h-28 overflow-hidden pointer-events-none z-20">
+    <div id="sleighTrack" class="sleigh-track absolute top-3 left-0 flex items-center gap-2">
+      <!-- Tuần lộc + Xe trượt tuyết + Ông già Noel SVG -->
+      <svg class="w-44 sm:w-56 h-auto drop-shadow-[0_6px_16px_rgba(255,215,120,0.45)]" viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Dây cương phát sáng -->
+        <path d="M98 54 Q145 48 188 52" stroke="#fde68a" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <!-- Xe trượt tuyết -->
+        <path d="M12 66 H78 C88 66 96 58 96 48 H84 L78 58 H22 L12 66 Z" fill="#b91c1c" stroke="#fbbf24" stroke-width="2"/>
+        <path d="M18 58 L28 36 H84 L76 58 Z" fill="#dc2626"/>
+        <path d="M8 71 H92" stroke="#fcd34d" stroke-width="3" stroke-linecap="round"/>
+        <!-- Bao quà -->
+        <ellipse cx="36" cy="36" rx="15" ry="12" fill="#15803d"/>
+        <path d="M36 24 V48" stroke="#fde047" stroke-width="2.5"/>
+        <!-- Ông già Noel -->
+        <circle cx="62" cy="31" r="8" fill="#fed7aa"/>
+        <path d="M54 27 Q62 12 73 25 Z" fill="#ef4444"/>
+        <circle cx="74" cy="25" r="3" fill="#fff"/>
+        <path d="M56 35 Q62 46 70 35 Z" fill="#fff"/>
+        <rect x="53" y="39" width="18" height="14" rx="4" fill="#dc2626"/>
+        <!-- Tuần lộc 1 -->
+        <g transform="translate(182, 28)">
+          <ellipse cx="22" cy="24" rx="16" ry="10" fill="#92400e"/>
+          <path d="M10 30 L6 42 M16 32 L15 43 M30 32 L33 43 M35 30 L40 41" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38" cy="17" r="7" fill="#a16207"/>
+          <circle cx="45" cy="17" r="3" fill="#ef4444"/>
+          <path d="M35 11 L30 3 M35 8 L40 2 M38 11 L43 5" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <!-- Tuần lộc 2 -->
+        <g transform="translate(242, 22) scale(0.92)">
+          <ellipse cx="22" cy="24" rx="16" ry="10" fill="#78350f"/>
+          <path d="M10 30 L6 42 M16 32 L15 43 M30 32 L33 43 M35 30 L40 41" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38" cy="17" r="7" fill="#92400e"/>
+          <circle cx="45" cy="17" r="3" fill="#fb7185"/>
+          <path d="M35 11 L30 3 M35 8 L40 2 M38 11 L43 5" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Container chính -->
+  <main class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+    <!-- Header -->
+    <header class="text-center mb-7">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs sm:text-sm font-medium mb-3">
+        <span>🏔️ Xóm Núi Winter Edition</span>
+        <span>•</span>
+        <span>Dành riêng cho Duy Tân (Núi)</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-emerald-200 drop-shadow">
+        Giáng Sinh Rực Rỡ Cùng Anh Núi
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+        Bấm vào từng quả châu hoặc ngôi sao trên cây thông để mở lời chúc &amp; bí kíp học tập hài hước từ hội xóm núi và bầy thú rừng!
+      </p>
+    </header>
+
+    <!-- Grid 3 cột trên desktop: Lò sưởi & Thú cưng | Cây thông Noel | Lời chúc & Điều khiển -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Cột trái: Lò sưởi ấm áp + Mèo con + Hổ canh cửa + Khỉ cầm vở -->
+      <section class="lg:col-span-3 glass-panel p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-amber-200 flex items-center gap-2">
+            <span>🔥</span> Góc Lò Sưởi Xóm Núi
+          </h2>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-400/30">
+            Ấm áp
+          </span>
+        </div>
+
+        <!-- Cảnh lò sưởi & thú rừng -->
+        <div class="relative rounded-2xl bg-gradient-to-b from-slate-900/80 via-slate-900/90 to-amber-950/60 border border-amber-300/20 p-3 pt-6">
+          <!-- Khỉ tinh nghịch cầm vở/bút trên bệ -->
+          <div class="monkey-bounce flex items-center justify-between mb-2 px-1">
+            <button type="button" onclick="showAnimalNote('monkey')"
+                    class="group flex items-center gap-2 text-left rounded-xl p-1.5 hover:bg-white/10 transition">
+              <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="34" r="18" fill="#7c4a2d"/>
+                <circle cx="14" cy="33" r="6" fill="#9a5b36"/>
+                <circle cx="50" cy="33" r="6" fill="#9a5b36"/>
+                <ellipse cx="32" cy="38" rx="12" ry="10" fill="#f3cfa8"/>
+                <circle cx="27" cy="34" r="2.5" fill="#1e293b"/>
+                <circle cx="37" cy="34" r="2.5" fill="#1e293b"/>
+                <path d="M27 42 Q32 46 37 42" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+                <!-- Vở & bút -->
+                <rect x="38" y="42" width="16" height="12" rx="2" fill="#fef3c7" stroke="#b45309"/>
+                <path d="M41 46 H51 M41 50 H48" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M53 40 L59 34" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="text-xs font-bold text-amber-200 group-hover:underline">Khỉ "Trợ Giảng"</div>
+                <div class="text-[11px] text-slate-300">Cầm vở ghi bài cho Núi</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Lò sưởi SVG -->
+          <div class="relative mx-auto w-full max-w-[230px]">
+            <svg class="w-full h-auto" viewBox="0 0 240 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Thân lò sưởi -->
+              <rect x="16" y="16" width="208" height="146" rx="16" fill="#7f1d1d" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/>
+              <!-- Bệ trên -->
+              <rect x="6" y="8" width="228" height="18" rx="7" fill="#991b1b" stroke="#fde68a" stroke-opacity="0.35"/>
+              <!-- Vòm lửa -->
+              <path d="M48 162 V88 C48 56 192 56 192 88 V162 Z" fill="#1c1917"/>
+              <!-- Củi -->
+              <rect x="78" y="138" width="84" height="14" rx="6" fill="#451a03"/>
+              <rect x="86" y="130" width="68" height="10" rx="5" transform="rotate(-6 86 130)" fill="#78350f"/>
+              <!-- Ngọn lửa bập bùng -->
+              <g class="flame-outer">
+                <path d="M120 58 C142 88 158 112 152 140 H88 C82 112 98 88 120 58 Z" fill="#f97316"/>
+              </g>
+              <g class="flame-inner">
+                <path d="M120 84 C134 104 142 122 138 140 H102 C98 122 106 104 120 84 Z" fill="#fde047"/>
+              </g>
+              <!-- Tất Giáng sinh treo -->
+              <path d="M68 26 V48 L58 56 L66 64 L78 52 V26 Z" fill="#16a34a"/>
+              <path d="M174 26 V48 L164 56 L172 64 L184 52 V26 Z" fill="#eab308"/>
+            </svg>
+
+            <!-- Mèo con cuộn tròn sưởi ấm ngay trước lò sưởi -->
+            <button type="button" onclick="showAnimalNote('cat')"
+                    class="cat-breathe absolute -bottom-2 right-2 flex items-center gap-1 bg-slate-900/80 border border-amber-300/30 rounded-full px-2 py-1 hover:scale-105 transition"
+                    title="Bấm nghe mèo con rù rì">
+              <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+                <ellipse cx="24" cy="29" rx="15" ry="11" fill="#fb923c"/>
+                <path d="M13 24 L10 14 L20 20 Z" fill="#ea580c"/>
+                <path d="M35 24 L38 14 L28 20 Z" fill="#ea580c"/>
+                <path d="M18 28 Q21 26 24 28 M25 28 Q28 26 31 28" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                <path d="M36 33 Q45 30 43 22" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <span class="text-[11px] font-semibold text-amber-100 pr-1">Mèo con</span>
+            </button>
+          </div>
+
+          <!-- Hổ oai phong canh cửa không ai làm phiền Núi học -->
+          <div class="tiger-guard mt-4 pt-3 border-t border-white/10">
+            <button type="button" onclick="showAnimalNote('tiger')"
+                    class="w-full flex items-center gap-3 text-left rounded-xl p-2 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/25 transition">
+              <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="34" r="19" fill="#f97316"/>
+                <path d="M16 20 L13 10 L25 17 Z" fill="#ea580c"/>
+                <path d="M48 20 L51 10 L39 17 Z" fill="#ea580c"/>
+                <path d="M32 15 V24 M23 18 L26 25 M41 18 L38 25" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+                <ellipse cx="32" cy="40" rx="11" ry="8" fill="#ffedd5"/>
+                <circle cx="25" cy="32" r="2.6" fill="#0f172a"/>
+                <circle cx="39" cy="32" r="2.6" fill="#0f172a"/>
+                <path d="M28 41 Q32 45 36 41" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="text-xs font-bold text-orange-200">Hổ "Vệ Sĩ Thư Viện"</div>
+                <div class="text-[11px] text-slate-300">Gầm nhẹ đuổi đứa nào làm ồn</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cột giữa: Cây thông Noel lung linh + Núi non xóm núi -->
+      <section class="lg:col-span-5 glass-panel p-4 sm:p-6 relative overflow-hidden">
+        <!-- Dãy núi nền phía sau cây thông -->
+        <svg class="absolute inset-x-0 bottom-0 w-full h-44 pointer-events-none opacity-65" viewBox="0 0 600 180" preserveAspectRatio="none">
+          <path d="M0 180 L0 110 L110 42 L220 120 L340 32 L475 118 L600 58 L600 180 Z" fill="#0f294a"/>
+          <path d="M110 42 L145 65 L110 76 L82 65 Z" fill="#e2e8f0" opacity="0.7"/>
+          <path d="M340 32 L386 62 L340 78 L302 62 Z" fill="#f1f5f9" opacity="0.8"/>
+          <path d="M0 180 L0 132 L175 78 L330 140 L510 86 L600 128 L600 180 Z" fill="#173a61"/>
+        </svg>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <!-- Khung cây thông tương tác -->
+          <div id="treeStage" class="relative w-[290px] sm:w-[340px] h-[395px] sm:h-[430px] mt-5 select-none">
+            <!-- Ngôi sao đỉnh -->
+            <button type="button" onclick="openStarWish()" class="tree-star" aria-label="Ngôi sao đỉnh cây thông">
+              <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                <path d="M32 4 L40.5 22.5 L60.5 25 L45.8 38.8 L49.6 58.6 L32 49 L14.4 58.6 L18.2 38.8 L3.5 25 L23.5 22.5 Z"
+                      fill="#fde047" stroke="#fef9c3" stroke-width="2.5"/>
+              </svg>
+            </button>
+
+            <!-- Thân & tán cây thông SVG -->
+            <svg class="w-full h-full drop-shadow-[0_14px_30px_rgba(16,185,129,0.28)]" viewBox="0 0 340 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Gốc cây -->
+              <rect x="142" y="362" width="56" height="50" rx="8" fill="#5c3317" stroke="#7c4a27" stroke-width="2"/>
+              <!-- Tầng dưới -->
+              <path d="M170 145 L32 368 H308 Z" fill="#0f5132"/>
+              <path d="M170 145 L170 368 H308 Z" fill="#146c43" opacity="0.55"/>
+              <!-- Tầng giữa -->
+              <path d="M170 82 L58 274 H282 Z" fill="#157347"/>
+              <path d="M170 82 L170 274 H282 Z" fill="#198754" opacity="0.5"/>
+              <!-- Tầng trên -->
+              <path d="M170 26 L88 182 H252 Z" fill="#198754"/>
+              <!-- Tuyết đọng trên cành -->
+              <path d="M170 26 L138 92 Q154 84 170 96 Q186 84 202 92 Z" fill="#f8fafc" opacity="0.9"/>
+              <path d="M170 82 L116 178 Q144 164 170 180 Q196 164 224 178 Z" fill="#f8fafc" opacity="0.82"/>
+              <path d="M170 145 L92 276 Q130 258 170 278 Q210 258 248 276 Z" fill="#f8fafc" opacity="0.78"/>
+            </svg>
+
+            <!-- Container đèn nháy & quả châu được tạo bằng JS -->
+            <div id="treeDecorations" class="absolute inset-0"></div>
+          </div>
+
+          <!-- Dòng chú thích tương tác -->
+          <div id="ornamentNote" class="mt-3 w-full rounded-2xl bg-slate-950/65 border border-amber-300/30 px-4 py-3 text-center text-xs sm:text-sm text-amber-100">
+            ✨ Mẹo nhỏ: Bấm vào <strong>quả châu</strong> hoặc <strong>ngôi sao</strong> trên cây thông để đọc lời chúc cho Núi!
+          </div>
+        </div>
+      </section>
+
+      <!-- Cột phải: Khung lời chúc & động viên cho Duy Tân ("Núi") -->
+      <section class="lg:col-span-4 glass-panel p-5 sm:p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Thư gửi xóm núi</p>
+            <h2 class="text-xl font-extrabold text-white">Chúc Anh Núi Vững Bước</h2>
+          </div>
+          <span id="giftCounter" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold">
+            🎁 0 quà
+          </span>
+        </div>
+
+        <!-- Card lời chúc -->
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500/15 via-slate-900/75 to-emerald-500/15 border border-amber-300/30 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span id="wishTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200">
+              Hài hước xóm núi
+            </span>
+            <span id="wishIndex" class="text-xs text-slate-400">1 / 6</span>
+          </div>
+          <p id="wishText" class="text-sm sm:text-base leading-relaxed text-slate-100 font-medium min-h-[96px]"></p>
+        </div>
+
+        <!-- Các nút điều khiển -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" id="btnNextWish"
+                  class="btn-festive rounded-xl px-4 py-3 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2">
+            <span>🔄</span> Đổi lời chúc
+          </button>
+          <button type="button" id="btnDropGift"
+                  class="btn-festive rounded-xl px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm flex items-center justify-center gap-2">
+            <span>🎅</span> Thả quà Noel
+          </button>
+          <button type="button" id="btnSoundToggle"
+                  class="btn-festive sm:col-span-2 rounded-xl px-4 py-3 bg-white/10 hover:bg-white/15 border border-white/20 text-amber-100 font-semibold text-sm flex items-center justify-center gap-2">
+            <span id="soundIcon">🔔</span>
+            <span id="soundLabel">Bật nhạc chuông Noel (Web Audio)</span>
+          </button>
+        </div>
+
+        <!-- Mini checklist động viên học tập không áp lực -->
+        <div class="rounded-2xl bg-slate-950/50 border border-white/10 p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-2.5">
+            Động viên "Chiến thần xóm núi"
+          </h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-300">✔</span>
+              <span>Học 45 phút, nghỉ 10 phút ra ngắm tuyết &amp; trêu khỉ.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-300">✔</span>
+              <span>Đề khó cứ bình tĩnh — Núi cao thì gió càng mát, đầu càng tỉnh.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-300">✔</span>
+              <span>Ngủ đủ giấc để sáng mai hổ không phải gầm gọi dậy.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast thông báo nhỏ -->
+  <div id="toast" class="toast-msg fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 px-4 py-2.5 rounded-full bg-slate-900/95 border border-amber-300/40 text-amber-100 text-xs sm:text-sm font-medium shadow-xl">
+  </div>
+
+  <script>
+    // ==================== DỮ LIỆU LỜI CHÚC & TƯƠNG TÁC ====================
+    const WISHES = [
+      {
+        tag: "Hài hước xóm núi",
+        text: "Giáng sinh này chúc Duy Tân — biệt danh Núi — học đâu nhớ đó, công thức không trốn nữa, điểm số cao ngang đỉnh núi quê mình mà độ hài hước vẫn giữ vững ngôi vương!"
+      },
+      {
+        tag: "Bầy thú rừng gửi quà",
+        text: "Khỉ bảo vở của Núi sạch đẹp nhất rừng, Hổ thề canh cửa không ai dám gõ, còn Mèo con xin nằm ké lò sưởi đổi lấy một cái xoa đầu ấm áp."
+      },
+      {
+        tag: "Động viên học tập",
+        text: "Cố gắng học tập là siêu đỉnh rồi Núi ơi, nhưng nhớ đừng cày xuyên màn đêm. Ông già Noel dặn: đầu óc thư giãn mới giải được bài toán hóc búa!"
+      },
+      {
+        tag: "Chúc Giáng sinh ấm áp",
+        text: "Ngoài kia tuyết rơi mặc tuyết rơi, trong này có lò sưởi cháy bập bùng và hội bạn luôn cổ vũ Núi. Chúc bạn một mùa Noel bình an, rạng rỡ và nhiều niềm vui."
+      },
+      {
+        tag: "Đặc sản xóm núi",
+        text: "Chúc anh Núi mùa thi này 'đánh đâu thắng đó', gặp câu hỏi lạ thì cười thật tươi như đang kể chuyện tiếu lâm cho cả xóm nghe."
+      },
+      {
+        tag: "Ngôi sao may mắn",
+        text: "Mong mọi nỗ lực âm thầm của Tân hôm nay sẽ hóa thành ánh sao sáng rực ngày mai. Noel vui vẻ nhé chàng trai xóm núi!"
+      }
+    ];
+
+    const ORNAMENTS = [
+      { x: 50, y: 31, color: "from-rose-500 to-red-700", icon: "📚", note: "Quả châu Tri Thức: Đọc đề 2 lần, khoanh đáp án tự tin nhé Núi!" },
+      { x: 38, y: 50, color: "from-amber-400 to-yellow-600", icon: "🐒", note: "Khỉ nhắn: 'Em đã đánh dấu trang quan trọng bằng... lá rừng rồi ạ!'" },
+      { x: 63, y: 52, color: "from-sky-400 to-blue-600", icon: "❄️", note: "Tuyết xóm núi: Mát mẻ, dễ chịu, cực hợp để ôn bài 30 phút." },
+      { x: 31, y: 71, color: "from-emerald-400 to-green-700", icon: "🐯", note: "Hổ canh cửa: 'Ai làm ồn lúc anh Núi học, ta cho ăn một cái nhìn.'" },
+      { x: 52, y: 69, color: "from-fuchsia-400 to-purple-700", icon: "😂", note: "Độ hài hước +100: Cười một cái cho bớt căng thẳng nào!" },
+      { x: 70, y: 73, color: "from-orange-400 to-amber-600", icon: "🐱", note: "Mèo con: 'Meo~ Nghỉ giải lao uống nước ấm đi anh Núi ơi!'" },
+      { x: 43, y: 84, color: "from-rose-400 to-pink-600", icon: "🎁", note: "Quà Noel đặc biệt: Một tuần học hiệu quả và ngủ ngon giấc!" }
+    ];
+
+    const ANIMAL_NOTES = {
+      monkey: "🐒 Khỉ 'Trợ Giảng': 'Anh Núi ơi, em giữ vở hộ anh rồi, chữ anh đẹp như... rễ cây uốn lượn!'",
+      cat: "🐱 Mèo con: 'Rừ rừ... Lò sưởi ấm quá, anh Núi nhớ nghỉ tay sưởi ấm tí nhé!'",
+      tiger: "🐯 Hổ 'Vệ Sĩ': 'Yên tâm học đi Duy Tân, cả khu rừng này đang đứng sau ủng hộ anh.'"
+    };
+
+    let wishIdx = 0;
+    let giftCount = 0;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    function renderWish() {
+      const w = WISHES[wishIdx];
+      document.getElementById("wishTag").textContent = w.tag;
+      document.getElementById("wishText").textContent = w.text;
+      document.getElementById("wishIndex").textContent = `${wishIdx + 1} / ${WISHES.length}`;
+    }
+
+    function nextWish() {
+      wishIdx = (wishIdx + 1) % WISHES.length;
+      renderWish();
+      playChimeNote(659.25, 0.14);
+    }
+
+    function openStarWish() {
+      const noteEl = document.getElementById("ornamentNote");
+      noteEl.innerHTML = "⭐ <strong>Ngôi sao xóm núi:</strong> Chúc Duy Tân tỏa sáng rực rỡ, chinh phục mọi mục tiêu học tập với nụ cười!";
+      spawnSparkles(170, 26, 10);
+      playChimeNote(880, 0.25);
+    }
+
+    function showAnimalNote(key) {
+      const msg = ANIMAL_NOTES[key] || "Chúc anh Núi Giáng sinh vui vẻ!";
+      document.getElementById("ornamentNote").innerHTML = msg;
+      showToast(msg);
+      playChimeNote(523.25, 0.12);
+    }
+
+    // ==================== TRANG TRÍ CÂY THÔNG & SPARKLE ====================
+    function buildTreeDecorations() {
+      const container = document.getElementById("treeDecorations");
+      container.innerHTML = "";
+
+      const bulbColors = ["#fde047", "#fb7185", "#38bdf8", "#4ade80", "#f97316", "#c084fc"];
+
+      // Đèn nháy dọc theo tán cây
+      for (let i = 0; i < 26; i++) {
+        const t = i / 25;
+        const yPct = 14 + t * 72;
+        const spread = 8 + t * 34;
+        const side = i % 2 === 0 ? -1 : 1;
+        const offset = ((i * 37) % 100) / 100 * spread * 0.65;
+        const xPct = 50 + side * (spread * 0.35 + offset * 0.45);
+        const color = bulbColors[i % bulbColors.length];
+
+        const bulb = document.createElement("span");
+        bulb.className = "tree-bulb";
+        bulb.style.left = `${xPct}%`;
+        bulb.style.top = `${yPct}%`;
+        bulb.style.background = color;
+        bulb.style.boxShadow = `0 0 10px ${color}, 0 0 18px ${color}`;
+        bulb.style.setProperty("--dur", `${1.3 + (i % 5) * 0.35}s`);
+        bulb.style.setProperty("--delay", `${(i % 7) * 0.2}s`);
+        container.appendChild(bulb);
+      }
+
+      // Quả châu tương tác
+      ORNAMENTS.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ornament bg-gradient-to-br ${item.color} shadow-lg`;
+        btn.style.left = `calc(${item.x}% - 14px)`;
+        btn.style.top = `calc(${item.y}% - 14px)`;
+        btn.setAttribute("aria-label", `Quả châu ${idx + 1}`);
+        btn.textContent = item.icon;
+
+        const activate = () => {
+          document.getElementById("ornamentNote").innerHTML = item.note;
+          spawnSparkles(item.x * 3.2, item.y * 4.1, 6);
+          playChimeNote(587.33 + idx * 45, 0.16);
+        };
+
+        btn.addEventListener("click", activate);
+        btn.addEventListener("mouseenter", () => {
+          document.getElementById("ornamentNote").innerHTML = item.note;
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function spawnSparkles(x, y, count = 6) {
+      const container = document.getElementById("treeDecorations");
+      for (let i = 0; i < count; i++) {
+        const sp = document.createElement("span");
+        sp.className = "sparkle-dot text-amber-200 text-sm";
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 16 + Math.random() * 24;
+        sp.style.left = `${x + Math.cos(angle) * dist}px`;
+        sp.style.top = `${y + Math.sin(angle) * dist}px`;
+        sp.textContent = "✦";
+        container.appendChild(sp);
+        setTimeout(() => sp.remove(), 1400);
+      }
+    }
+
+    // ==================== ÔNG GIÀ NOEL THẢ QUÀ ====================
+    function dropGift() {
+      const giftEmojis = ["🎁", "🎀", "🧸", "📘", "🍫"];
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "falling-gift text-3xl sm:text-4xl drop-shadow-[0_6px_14px_rgba(251,191,36,0.55)]";
+      el.textContent = giftEmojis[Math.floor(Math.random() * giftEmojis.length)];
+      el.style.left = `${15 + Math.random() * 70}%`;
+      el.style.top = "64px";
+      el.style.setProperty("--drop-dist", `${240 + Math.random() * 180}px`);
+      el.style.setProperty("--drop-time", `${2.2 + Math.random() * 1.1}s`);
+
+      el.addEventListener("click", () => {
+        giftCount += 1;
+        document.getElementById("giftCounter").textContent = `🎁 ${giftCount} quà`;
+        showToast(`Núi đã nhận thêm 1 món quà Noel! (Tổng: ${giftCount})`);
+        playChimeNote(783.99, 0.18);
+        el.remove();
+      });
+
+      document.body.appendChild(el);
+
+      setTimeout(() => {
+        if (el.isConnected) {
+          giftCount += 1;
+          document.getElementById("giftCounter").textContent = `🎁 ${giftCount} quà`;
+          el.remove();
+        }
+      }, 3100);
+
+      playChimeNote(698.46, 0.14);
+    }
+
+    // ==================== NHẠC CHUÔNG WEB AUDIO API ====================
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlayingMusic = false;
+
+    // Giai điệu Jingle Bells rút gọn
+    const MELODY = [
+      [659.25, 0.32], [659.25, 0.32], [659.25, 0.64],
+      [659.25, 0.32], [659.25, 0.32], [659.25, 0.64],
+      [659.25, 0.32], [783.99, 0.32], [523.25, 0.38], [587.33, 0.25], [659.25, 0.8],
+      [698.46, 0.32], [698.46, 0.32], [698.46, 0.48], [698.46, 0.24],
+      [698.46, 0.32], [659.25, 0.32], [659.25, 0.32], [659.25, 0.2],
+      [659.25, 0.32], [587.33, 0.32], [587.33, 0.32], [659.25, 0.32], [587.33, 0.55], [783.99, 0.7]
+    ];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playChimeNote(freq, duration = 0.2) {
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      } catch (_) {}
+    }
+
+    function toggleMusic() {
+      const label = document.getElementById("soundLabel");
+      const icon = document.getElementById("soundIcon");
+
+      if (isPlayingMusic) {
+        isPlayingMusic = false;
+        clearTimeout(musicTimer);
+        label.textContent = "Bật nhạc chuông Noel (Web Audio)";
+        icon.textContent = "🔔";
+        showToast("Đã tắt nhạc chuông Noel.");
+        return;
+      }
+
+      isPlayingMusic = true;
+      label.textContent = "Tắt nhạc chuông Noel";
+      icon.textContent = "🎶";
+      showToast("Đang phát nhạc chuông Giáng sinh!");
+
+      let step = 0;
+      const playStep = () => {
+        if (!isPlayingMusic) return;
+        const [freq, dur] = MELODY[step % MELODY.length];
+        playChimeNote(freq, dur * 0.9);
+        step += 1;
+        musicTimer = setTimeout(playStep, dur * 1000);
+      };
+      playStep();
+    }
+
+    // ==================== TUYẾT RƠI NHIỀU LỚP CÓ GIÓ NHẸ ====================
+    function initSnow() {
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      const resize = () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(180, Math.max(70, Math.floor((width * height) / 11000)));
+        flakes = Array.from({ length: count }, (_, i) => {
+          const layer = i % 3; // 0: xa, 1: vừa, 2: gần
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: layer === 0 ? 1.3 + Math.random() * 1.1 : layer === 1 ? 2.2 + Math.random() * 1.5 : 3.4 + Math.random() * 2,
+            vy: layer === 0 ? 0.55 + Math.random() * 0.5 : layer === 1 ? 1.05 + Math.random() * 0.7 : 1.7 + Math.random() * 0.9,
+            drift: (Math.random() - 0.5) * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            alpha: layer === 0 ? 0.35 : layer === 1 ? 0.62 : 0.88
+          };
+        });
+      };
+
+      resize();
+      window.addEventListener("resize", resize);
+
+      let windTime = 0;
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        windTime += 0.008;
+        const wind = Math.sin(windTime) * 0.65;
+
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += wind * (f.r * 0.25) + Math.sin(windTime + f.phase) * 0.35 + f.drift;
+
+          if (f.y > height + 8) {
+            f.y = -10;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 12) f.x = -12;
+          if (f.x < -12) f.x = width + 12;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 250, 252, ${f.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      };
+      draw();
+    }
+
+    // ==================== KHỞI TẠO ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      renderWish();
+      buildTreeDecorations();
+      initSnow();
+
+      document.getElementById("btnNextWish").addEventListener("click", nextWish);
+      document.getElementById("btnDropGift").addEventListener("click", dropGift);
+      document.getElementById("btnSoundToggle").addEventListener("click", toggleMusic);
+    });
+  </script>
+</body>
+</html>
